@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import ReviewActions from "./ReviewActions";
 import AriaWidget from "./AriaWidget";
+import CascadeGoalModal from "./CascadeGoalModal";
 import { ArrowLeft, CheckCircle2, Clock, Target, AlertTriangle, ShieldCheck, Sparkles, User, CheckSquare } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -105,8 +106,11 @@ export default async function ManagerSheetView({ params }: { params: { id: strin
             </p>
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-xs text-slate-400 bg-slate-950 px-4 py-2 rounded-xl border border-slate-800">
-            <span>Validated Weightage: <strong className="text-emerald-400">{totalWeightage}% / 100%</strong></span>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <CascadeGoalModal sheetId={params.id} />
+            <div className="flex items-center gap-2 font-mono text-xs text-slate-400 bg-slate-950 px-4 py-3 rounded-xl border border-slate-800 shadow-inner">
+              <span>Validated Weightage: <strong className="text-emerald-400 text-sm font-bold">{totalWeightage}% / 100%</strong></span>
+            </div>
           </div>
         </div>
 
