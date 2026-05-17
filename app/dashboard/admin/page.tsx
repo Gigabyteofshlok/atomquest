@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import SignOutButton from "@/app/dashboard/SignOutButton";
 import CycleDetailsModal from "./CycleDetailsModal";
-import { ArrowRight, ShieldCheck, Lock, Activity, Users, Database, Sparkles, Server, CheckCircle2, History } from "lucide-react";
+import { ArrowRight, ShieldCheck, Lock, Activity, Users, Database, Sparkles, Server, CheckCircle2, History, Download } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -72,9 +72,17 @@ export default async function AdminDashboardPage() {
             <p className="text-slate-400 text-sm">Monitor organization-wide OKR integrity, audit trails, and system access.</p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 font-sans">
+            <a
+              href="/api/v1/export/achievement-report?scope=org"
+              download
+              className="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <Download className="h-4 w-4 flex-none" />
+              <span>Export Org Report (CSV)</span>
+            </a>
             <span className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-xs flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4" /> SYSTEM STABLE: 99.99%
+              <CheckCircle2 className="h-4 w-4 flex-none" /> SYSTEM STABLE: 99.99%
             </span>
           </div>
         </div>

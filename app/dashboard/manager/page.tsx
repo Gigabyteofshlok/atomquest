@@ -116,9 +116,9 @@ export default async function ManagerDashboardPage() {
               <span>Reporting Hub</span>
             </Link>
             <a
-              href="/api/v1/export/csv"
+              href="/api/v1/export/achievement-report?scope=team"
               download
-              className="px-5 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition-all"
+              className="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition-all cursor-pointer font-sans"
             >
               <Download className="h-4 w-4" />
               <span>Export Team CSV</span>
