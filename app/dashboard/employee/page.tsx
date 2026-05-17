@@ -136,10 +136,18 @@ export default async function EmployeeDashboardPage() {
           </div>
 
           <div className="flex items-center gap-3">
+            <Link
+              href="/dashboard/employee/achievements"
+              className="px-6 py-3.5 rounded-xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 shadow-xl shadow-emerald-500/20 flex items-center gap-2 animate-pulse transform hover:scale-105 transition-all"
+            >
+              <CheckSquare className="h-5 w-5" />
+              <span>LOG Q3 ACTUALS &amp; ACHIEVEMENTS</span>
+            </Link>
+
             {(!sheet || sheet.status === "draft" || sheet.status === "rework") ? (
               <Link
                 href="/dashboard/employee/goals/new"
-                className="px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-500/25 flex items-center gap-2"
+                className="px-5 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-500/25 flex items-center gap-2"
               >
                 <Plus className="h-4 w-4" />
                 <span>{sheet ? "Manage Goals" : "Create Goal Sheet"}</span>
@@ -147,20 +155,10 @@ export default async function EmployeeDashboardPage() {
             ) : (
               <Link
                 href={`/dashboard/employee/goals/${sheet?.id}`}
-                className="px-6 py-3 rounded-xl font-semibold text-sm bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white flex items-center gap-2"
+                className="px-5 py-3.5 rounded-xl font-semibold text-sm bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white flex items-center gap-2"
               >
                 <FileText className="h-4 w-4 text-indigo-400" />
                 <span>Inspect Sheet</span>
-              </Link>
-            )}
-
-            {sheet?.status === "approved" && (
-              <Link
-                href={`/dashboard/employee/goals/${sheet.id}`}
-                className="px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/25 flex items-center gap-2"
-              >
-                <CheckSquare className="h-4 w-4" />
-                <span>Log Q3 Achievements</span>
               </Link>
             )}
           </div>
@@ -342,12 +340,22 @@ export default async function EmployeeDashboardPage() {
                           <div className="text-3xl font-extrabold text-indigo-400 font-mono">{g.weightage}%</div>
                         </div>
 
-                        <Link 
-                          href={`/dashboard/employee/goals/${sheet?.id || "sheet-emp-1"}`} 
-                          className="h-12 w-12 rounded-xl bg-slate-800 group-hover:bg-indigo-600 text-slate-300 group-hover:text-white flex items-center justify-center transition-all shadow-md flex-none"
-                        >
-                          <ArrowUpRight className="h-6 w-6" />
-                        </Link>
+                        <div className="flex items-center gap-3">
+                          <Link
+                            href="/dashboard/employee/achievements"
+                            className="px-4 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold text-xs flex items-center gap-1.5 transition-all"
+                          >
+                            <CheckSquare className="h-4 w-4" />
+                            <span>Log Actuals</span>
+                          </Link>
+                          <Link 
+                            href={`/dashboard/employee/goals/${sheet?.id || "sheet-emp-1"}`} 
+                            className="h-11 w-11 rounded-xl bg-slate-800 group-hover:bg-indigo-600 text-slate-300 group-hover:text-white flex items-center justify-center transition-all shadow-md flex-none"
+                            title="Inspect Sheet"
+                          >
+                            <ArrowUpRight className="h-5 w-5" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   );
