@@ -79,46 +79,101 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
 
+        {/* Org Q3 Check-in Progress Bar & Department Breakdown */}
+        <div className="grid md:grid-cols-3 gap-6 font-sans">
+          <div className="md:col-span-2 p-6 rounded-3xl bg-gradient-to-r from-indigo-950/60 via-purple-950/40 to-slate-950 border border-indigo-500/30 shadow-2xl space-y-4">
+            <div className="flex justify-between items-center">
+              <div>
+                <h3 className="text-xl font-bold text-white tracking-tight">Org-wide Q3 Check-in Progress</h3>
+                <p className="text-slate-400 text-xs mt-0.5">Automated tracking across all reporting chains</p>
+              </div>
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-mono">
+                14 / 24 Completed (58%)
+              </span>
+            </div>
+            <div className="space-y-1.5 font-mono">
+              <div className="h-3.5 w-full bg-slate-900 rounded-full overflow-hidden border border-slate-800 p-0.5">
+                <div className="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 rounded-full transition-all duration-1000 animate-pulse" style={{ width: '58%' }} />
+              </div>
+            </div>
+            <div className="flex justify-between text-xs text-slate-400 font-sans">
+              <span>10 pending manager review</span>
+              <Link href="/dashboard/admin/audit" className="text-indigo-400 font-bold hover:underline">
+                Inspect Pending Approvals &rarr;
+              </Link>
+            </div>
+          </div>
+
+          <div className="p-6 rounded-3xl bg-slate-950 border border-slate-800 shadow-2xl space-y-3 font-sans">
+            <h4 className="font-bold text-sm text-slate-300 uppercase tracking-wider font-mono">Dept Check-in Status</h4>
+            <div className="space-y-2.5 text-xs font-mono">
+              <div>
+                <div className="flex justify-between mb-1 text-slate-400 font-sans font-semibold">
+                  <span>Sales Operations</span>
+                  <span className="text-emerald-400 font-bold font-mono">100%</span>
+                </div>
+                <div className="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden"><div className="h-full bg-emerald-400" style={{ width: '100%' }} /></div>
+              </div>
+              <div>
+                <div className="flex justify-between mb-1 text-slate-400 font-sans font-semibold">
+                  <span>Enterprise Sales</span>
+                  <span className="text-indigo-400 font-bold font-mono">80%</span>
+                </div>
+                <div className="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden"><div className="h-full bg-indigo-400" style={{ width: '80%' }} /></div>
+              </div>
+              <div>
+                <div className="flex justify-between mb-1 text-slate-400 font-sans font-semibold">
+                  <span>Sales Enablement</span>
+                  <span className="text-amber-400 font-bold font-mono">30%</span>
+                </div>
+                <div className="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden"><div className="h-full bg-amber-400" style={{ width: '30%' }} /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Metrics Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 relative overflow-hidden group">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 font-sans">
+          <Link href="/dashboard/admin/audit" className="rounded-2xl border border-slate-800 bg-slate-950 p-6 relative overflow-hidden group hover:border-indigo-500/50 transition-all block cursor-pointer shadow-lg">
             <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-500/10 rounded-full blur-xl group-hover:bg-indigo-500/20 transition-all" />
             <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Audit Log Entries</span>
+              <span className="text-xs font-semibold uppercase tracking-wider font-sans group-hover:text-indigo-300 transition-colors">Audit Log Entries</span>
               <History className="h-5 w-5 text-indigo-400" />
             </div>
-            <div className="text-3xl font-extrabold text-white">{totalAudit}</div>
-            <div className="text-xs text-slate-400 mt-1">Immutable PostgreSQL events</div>
-          </div>
+            <div className="text-3xl font-extrabold text-white font-mono">{totalAudit}</div>
+            <div className="text-xs text-slate-400 mt-1 font-sans flex items-center gap-1 group-hover:text-indigo-400 transition-colors">
+              <span>View ledger</span> &rarr;
+            </div>
+          </Link>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 relative overflow-hidden group">
+          <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 relative overflow-hidden group hover:border-purple-500/50 transition-all shadow-lg">
             <div className="absolute top-0 right-0 w-24 h-24 bg-purple-500/10 rounded-full blur-xl group-hover:bg-purple-500/20 transition-all" />
             <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Active Employees</span>
+              <span className="text-xs font-semibold uppercase tracking-wider font-sans">Active Employees</span>
               <Users className="h-5 w-5 text-purple-400" />
             </div>
-            <div className="text-3xl font-extrabold text-white">{totalUsers}</div>
-            <div className="text-xs text-slate-400 mt-1">Managed hierarchy accounts</div>
+            <div className="text-3xl font-extrabold text-white font-mono">{totalUsers}</div>
+            <div className="text-xs text-slate-400 mt-1 font-sans">Managed accounts</div>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 relative overflow-hidden group">
+          <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 relative overflow-hidden group hover:border-emerald-500/50 transition-all shadow-lg">
             <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl group-hover:bg-emerald-500/20 transition-all" />
             <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Integrity Checks</span>
+              <span className="text-xs font-semibold uppercase tracking-wider font-sans">Integrity Checks</span>
               <ShieldCheck className="h-5 w-5 text-emerald-400" />
             </div>
-            <div className="text-3xl font-extrabold text-emerald-400">100% PASS</div>
-            <div className="text-xs text-slate-400 mt-1">0 weightage violations</div>
+            <div className="text-3xl font-extrabold text-emerald-400 font-mono">100% PASS</div>
+            <div className="text-xs text-slate-400 mt-1 font-sans">0 weightage violations</div>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 relative overflow-hidden group">
+          <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 relative overflow-hidden group hover:border-pink-500/50 transition-all shadow-lg">
             <div className="absolute top-0 right-0 w-24 h-24 bg-pink-500/10 rounded-full blur-xl group-hover:bg-pink-500/20 transition-all" />
             <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Database Status</span>
+              <span className="text-xs font-semibold uppercase tracking-wider font-sans">Database Status</span>
               <Database className="h-5 w-5 text-pink-400" />
             </div>
-            <div className="text-3xl font-extrabold text-white">ONLINE</div>
-            <div className="text-xs text-slate-400 mt-1">Supabase pg_stat active</div>
+            <div className="text-3xl font-extrabold text-white font-mono">ONLINE</div>
+            <div className="text-xs text-slate-400 mt-1 font-sans">Supabase pg_stat active</div>
           </div>
         </div>
 

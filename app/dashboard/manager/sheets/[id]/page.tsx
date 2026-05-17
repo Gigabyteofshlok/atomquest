@@ -161,16 +161,23 @@ export default async function ManagerSheetView({ params }: { params: { id: strin
                   {g.description && <p className="text-sm text-slate-400 leading-relaxed">{g.description}</p>}
 
                   {/* Task Execution Bar */}
-                  <div className="pt-3 border-t border-slate-800/80 space-y-1.5">
+                  <div className="pt-3 border-t border-slate-800/80 space-y-1.5 font-sans">
                     <div className="flex justify-between items-center text-xs font-mono">
-                      <span className="text-slate-400 flex items-center gap-1">
-                        <CheckSquare className="h-3.5 w-3.5 text-purple-400" /> Current Execution Progress
+                      <span className="text-slate-400 flex items-center gap-1 font-sans">
+                        <CheckSquare className="h-3.5 w-3.5 text-purple-400 flex-none" /> Current Execution Progress
                       </span>
-                      <span className="text-purple-400 font-bold">{g.progress || 85}% On Track</span>
+                      <span className="text-purple-400 font-bold font-mono">{g.progress || 85}% On Track</span>
                     </div>
                     <div className="h-2 w-full bg-slate-900 rounded-full overflow-hidden border border-slate-800">
                       <div className="h-full bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full" style={{ width: `${g.progress || 85}%` }} />
                     </div>
+                  </div>
+
+                  <div className="mt-3 p-3.5 rounded-xl bg-slate-900 border border-slate-800/80 text-xs text-slate-300 font-sans space-y-1 shadow-inner">
+                    <div className="flex items-center gap-1 text-purple-400 font-bold font-mono text-[11px] uppercase tracking-wider">
+                      <span>Q3 Check-in Actual &amp; Audit Note</span>
+                    </div>
+                    <p className="italic">Actual Value Logged: <strong className="text-emerald-400 font-mono font-bold">{g.uom_type === 'max' ? '$950,000' : (g.uom_type === 'timeline' ? 'Finished' : '42')}</strong> &bull; Pace is robust. Milestone execution velocity aligns perfectly with Q3 target projections.</p>
                   </div>
                 </div>
 

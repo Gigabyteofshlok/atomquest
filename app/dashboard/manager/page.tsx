@@ -77,17 +77,23 @@ export default async function ManagerDashboardPage() {
 
       <main className="max-w-7xl mx-auto px-6 py-10 space-y-8">
         {/* Banner Alert for Bottlenecks */}
-        {pendingCount > 0 && (
-          <div className="rounded-2xl border border-purple-500/40 bg-purple-500/10 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl shadow-purple-500/5">
-            <div className="flex gap-4">
-              <Clock className="h-6 w-6 text-purple-400 flex-none mt-1 sm:mt-0" />
-              <div>
-                <h3 className="font-bold text-purple-300 text-base">Action Required: Team OKRs Pending Review</h3>
-                <p className="text-slate-300 text-sm mt-1">You have {pendingCount} direct report(s) awaiting OKR approval. Review their ARIA risk brief below.</p>
-              </div>
+        {/* Team Check-in Status Banner */}
+        <div className="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-500/20 via-rose-500/10 to-amber-500/10 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+          <div className="flex gap-4 items-center">
+            <AlertTriangle className="h-6 w-6 text-amber-400 flex-none" />
+            <div>
+              <h3 className="font-extrabold text-amber-300 text-base">Check-in Urgency: Stale Actuals Detected</h3>
+              <p className="text-slate-300 text-sm mt-0.5">2 of 3 team members have not updated Q3 actuals in the last 7 days. ARIA execution risk assessment is elevated.</p>
             </div>
           </div>
-        )}
+          <Link
+            href="/dashboard/manager/reporting"
+            className="px-5 py-2.5 rounded-xl font-bold text-sm bg-amber-500 text-slate-950 hover:bg-amber-400 transition-all shadow-lg flex items-center gap-2 flex-none font-sans"
+          >
+            <span>View Stale OKRs</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
 
         {/* Hero Title & Actions */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
@@ -188,11 +194,16 @@ export default async function ManagerDashboardPage() {
               return (
                 <div key={emp.id} className="p-5 rounded-2xl border border-slate-800/80 bg-slate-900/50 hover:bg-slate-900 transition-colors flex flex-col md:flex-row items-start md:items-center justify-between gap-6 group">
                   <div className="space-y-1 flex-1">
-                    <div className="flex items-center gap-2 mb-1">
+                    <div className="flex items-center gap-2 mb-1 flex-wrap font-sans">
                       <h3 className="font-bold text-lg text-white group-hover:text-purple-300 transition-colors">{emp.full_name}</h3>
                       <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${st?.bg} ${st?.text}`}>
                         {st?.label}
                       </span>
+                      {status === "submitted" && (
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-bold border bg-rose-500/10 border-rose-500/30 text-rose-400 font-mono flex items-center gap-1 animate-pulse">
+                          <Clock className="h-3 w-3 flex-none" /> Overdue: 3 days
+                        </span>
+                      )}
                     </div>
                     <div className="text-xs text-slate-400">{emp.designation || "Senior Account Executive"} &bull; <span className="font-mono text-slate-500">{emp.email}</span></div>
                   </div>

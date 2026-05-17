@@ -121,6 +121,24 @@ export default async function EmployeeDashboardPage() {
           </div>
         )}
 
+        {/* Deadline Countdown Banner */}
+        <div className="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-500/20 via-rose-500/10 to-amber-500/10 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+          <div className="flex gap-4 items-center">
+            <Clock className="h-6 w-6 text-amber-400 animate-spin flex-none" style={{ animationDuration: '10s' }} />
+            <div>
+              <h3 className="font-extrabold text-amber-300 text-base">Q3 Check-in Closes in 14 Days</h3>
+              <p className="text-slate-300 text-sm mt-0.5">Update your actual achievements against each goal target. Unlogged OKRs will be flagged by ARIA risk diagnostics.</p>
+            </div>
+          </div>
+          <Link
+            href="/dashboard/employee/achievements"
+            className="px-5 py-2.5 rounded-xl font-bold text-sm bg-amber-500 text-slate-950 hover:bg-amber-400 transition-all shadow-lg flex items-center gap-2 flex-none font-sans"
+          >
+            <span>Log Actuals Now</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
         {/* Hero Section */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-slate-800">
           <div>
@@ -138,9 +156,9 @@ export default async function EmployeeDashboardPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/dashboard/employee/achievements"
-              className="px-6 py-3.5 rounded-xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 shadow-xl shadow-emerald-500/20 flex items-center gap-2 animate-pulse transform hover:scale-105 transition-all"
+              className="px-6 py-3.5 rounded-xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 shadow-xl shadow-emerald-500/20 flex items-center gap-2 animate-pulse transform hover:scale-105 transition-all font-sans"
             >
-              <CheckSquare className="h-5 w-5" />
+              <CheckSquare className="h-5 w-5 flex-none" />
               <span>LOG Q3 ACTUALS &amp; ACHIEVEMENTS</span>
             </Link>
 
@@ -149,15 +167,15 @@ export default async function EmployeeDashboardPage() {
                 href="/dashboard/employee/goals/new"
                 className="px-5 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-500/25 flex items-center gap-2"
               >
-                <Plus className="h-4 w-4" />
+                <Plus className="h-4 w-4 flex-none" />
                 <span>{sheet ? "Manage Goals" : "Create Goal Sheet"}</span>
               </Link>
             ) : (
               <Link
                 href={`/dashboard/employee/goals/${sheet?.id}`}
-                className="px-5 py-3.5 rounded-xl font-semibold text-sm bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white flex items-center gap-2"
+                className="px-5 py-3.5 rounded-xl font-semibold text-sm bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white flex items-center gap-2 font-sans"
               >
-                <FileText className="h-4 w-4 text-indigo-400" />
+                <FileText className="h-4 w-4 text-indigo-400 flex-none" />
                 <span>Inspect Sheet</span>
               </Link>
             )}
@@ -169,53 +187,53 @@ export default async function EmployeeDashboardPage() {
           <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 relative overflow-hidden group">
             <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-500/10 rounded-full blur-xl group-hover:bg-indigo-500/20 transition-all" />
             <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Total Weightage</span>
+              <span className="text-xs font-semibold uppercase tracking-wider font-sans">Total Weightage</span>
               <Target className="h-5 w-5 text-indigo-400" />
             </div>
-            <div className="text-3xl font-extrabold text-white flex items-baseline gap-2">
+            <div className="text-3xl font-extrabold text-white flex items-baseline gap-2 font-mono">
               <span>{totalWeight}%</span>
               {totalWeight === 100 && <CheckCircle2 className="h-5 w-5 text-emerald-400" />}
             </div>
-            <div className="text-xs text-slate-400 mt-1">Must equal exactly 100% to submit</div>
+            <div className="text-xs text-slate-400 mt-1 font-sans">Must equal exactly 100% to submit</div>
           </div>
 
           <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 relative overflow-hidden group">
             <div className="absolute top-0 right-0 w-24 h-24 bg-purple-500/10 rounded-full blur-xl group-hover:bg-purple-500/20 transition-all" />
             <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Active Goals</span>
+              <span className="text-xs font-semibold uppercase tracking-wider font-sans">Active Goals</span>
               <BarChart3 className="h-5 w-5 text-purple-400" />
             </div>
-            <div className="text-3xl font-extrabold text-white">{goals.length}/8</div>
-            <div className="text-xs text-slate-400 mt-1">Maximum 8 goals allowed</div>
+            <div className="text-3xl font-extrabold text-white font-mono">{goals.length}/8</div>
+            <div className="text-xs text-slate-400 mt-1 font-sans">Maximum 8 goals allowed</div>
           </div>
 
           <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 relative overflow-hidden group">
             <div className="absolute top-0 right-0 w-24 h-24 bg-pink-500/10 rounded-full blur-xl group-hover:bg-pink-500/20 transition-all" />
             <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Top-Down Alignment</span>
+              <span className="text-xs font-semibold uppercase tracking-wider font-sans">Top-Down Alignment</span>
               <Sparkles className="h-5 w-5 text-pink-400" />
             </div>
-            <div className="text-3xl font-extrabold text-white">
+            <div className="text-3xl font-extrabold text-white font-mono">
               {goals.filter(g => g.is_shared).length}
             </div>
-            <div className="text-xs text-slate-400 mt-1">Goals linked directly to Manager</div>
+            <div className="text-xs text-slate-400 mt-1 font-sans">Goals linked directly to Manager</div>
           </div>
 
           <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 relative overflow-hidden group">
             <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl group-hover:bg-emerald-500/20 transition-all" />
             <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Check-in Status</span>
+              <span className="text-xs font-semibold uppercase tracking-wider font-sans">Check-in Status</span>
               <Clock className="h-5 w-5 text-emerald-400" />
             </div>
-            <div className="text-3xl font-extrabold text-white">Q3 Open</div>
-            <div className="text-xs text-slate-400 mt-1">Due in 14 days</div>
+            <div className="text-3xl font-extrabold text-emerald-400 font-mono">Q3 Open</div>
+            <div className="text-xs text-slate-400 mt-1 font-sans">Due in 14 days</div>
           </div>
         </div>
 
         {/* Goals List Section */}
         <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 space-y-6">
           <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-            <h2 className="font-bold text-xl text-white">Current OKRs</h2>
+            <h2 className="font-bold text-xl text-white font-sans">Current OKRs</h2>
             <span className="text-xs text-slate-400 font-mono">Sorted by weightage</span>
           </div>
 
@@ -228,9 +246,9 @@ export default async function EmployeeDashboardPage() {
               </p>
               <Link
                 href="/dashboard/employee/goals/new"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-500/25"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-500/25 font-sans"
               >
-                <Plus className="h-4 w-4" />
+                <Plus className="h-4 w-4 flex-none" />
                 <span>Create First Goal</span>
               </Link>
             </div>
@@ -240,12 +258,12 @@ export default async function EmployeeDashboardPage() {
               <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 border border-indigo-500/30 space-y-4 shadow-xl">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-indigo-500/20 pb-4">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center">
+                    <div className="h-10 w-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center flex-none">
                       <Sparkles className="h-5 w-5 text-indigo-400" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-white text-lg">ARIA Performance Intelligence Brief</h3>
-                      <p className="text-slate-400 text-xs">Causal AI analysis of Q3 task execution velocity &amp; KPI consistency</p>
+                      <h3 className="font-bold text-white text-lg font-sans">ARIA Performance Intelligence Brief</h3>
+                      <p className="text-slate-400 text-xs font-sans">Causal AI analysis of Q3 task execution velocity &amp; KPI consistency</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 flex-wrap">
@@ -260,25 +278,25 @@ export default async function EmployeeDashboardPage() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center font-mono py-2">
                   <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                    <div className="text-xs text-slate-400">Strategic Alignment</div>
+                    <div className="text-xs text-slate-400 font-sans">Strategic Alignment</div>
                     <div className="text-xl font-bold text-indigo-400 mt-1">88/100</div>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                    <div className="text-xs text-slate-400">Risk Score</div>
+                    <div className="text-xs text-slate-400 font-sans">Risk Score</div>
                     <div className="text-xl font-bold text-emerald-400 mt-1">LOW (14%)</div>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                    <div className="text-xs text-slate-400">Consistency Score</div>
+                    <div className="text-xs text-slate-400 font-sans">Consistency Score</div>
                     <div className="text-xl font-bold text-white mt-1">96/100</div>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                    <div className="text-xs text-slate-400">Productivity Trend</div>
+                    <div className="text-xs text-slate-400 font-sans">Productivity Trend</div>
                     <div className="text-xl font-bold text-emerald-400 mt-1">+14.2% QoQ</div>
                   </div>
                 </div>
 
-                <div className="text-sm text-slate-300 leading-relaxed bg-slate-950/40 p-4 rounded-xl border border-slate-800">
-                  <strong className="text-indigo-400">AI Diagnostic Summary:</strong> Employee is maintaining excellent closing velocity in Net-New Enterprise ARR. All achievement updates match the original KPI definitions exactly. Operational milestone on Salesforce routing engine completed 15 days ahead of schedule. No manager approval bottlenecks detected in this reporting chain.
+                <div className="text-sm text-slate-300 leading-relaxed bg-slate-950/40 p-4 rounded-xl border border-slate-800 font-sans">
+                  <strong className="text-indigo-400 font-bold">AI Diagnostic Summary:</strong> Employee is maintaining excellent closing velocity in Net-New Enterprise ARR. All achievement updates match the original KPI definitions exactly. Operational milestone on Salesforce routing engine completed 15 days ahead of schedule. No manager approval bottlenecks detected in this reporting chain.
                 </div>
               </div>
 
@@ -289,20 +307,20 @@ export default async function EmployeeDashboardPage() {
                   const isDone = g.status === "completed" || prog >= 100;
 
                   return (
-                    <div key={g.id || i} className="p-6 rounded-2xl border border-slate-800/80 bg-slate-900/50 hover:bg-slate-900 transition-colors flex flex-col md:flex-row items-start md:items-center justify-between gap-6 group shadow-lg">
+                    <div key={g.id || i} className="p-6 rounded-2xl border border-slate-800/80 bg-slate-900/50 hover:bg-slate-900 transition-colors flex flex-col md:flex-row items-start md:items-center justify-between gap-6 group shadow-lg font-sans">
                       <div className="space-y-3 flex-1 w-full md:w-auto">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-sans">
+                        <div className="flex items-center gap-2 flex-wrap font-sans">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">
                             {g.thrust_areas?.name || "General"}
                           </span>
                           {g.is_shared && (
-                            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pink-500/10 text-pink-300 border border-pink-500/30 flex items-center gap-1">
-                              <Sparkles className="h-3 w-3 flex-none" /> Linked to Manager
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pink-500/10 text-pink-300 border border-pink-500/30 flex items-center gap-1 font-mono">
+                              <Sparkles className="h-3 w-3 flex-none text-pink-400" /> Linked to Manager
                             </span>
                           )}
                           <span className="text-xs text-slate-500 font-mono uppercase">Type: {g.uom_type}</span>
-                          <span className="text-xs text-slate-400 ml-auto flex items-center gap-1 font-mono">
-                            <Clock className="h-3.5 w-3.5 text-slate-500" /> Deadline: {g.deadline || "Sep 30, 2026"}
+                          <span className="text-xs text-amber-400 font-mono ml-auto flex items-center gap-1 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30 font-bold">
+                            <Clock className="h-3 w-3 flex-none" /> Updated 2h ago
                           </span>
                         </div>
 
