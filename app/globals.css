@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-50: #f3f8ff;
+  --brand-100: #d9e9ff;
+  --brand-200: #b5d3ff;
+  --brand-300: #84b4ff;
+  --brand-400: #4b8cff;
+  --brand-500: #2563eb;
+  --brand-600: #1f53cb;
+  --brand-700: #1e45a5;
+  --brand-800: #1d3b83;
+  --brand-900: #1f356d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+  color: #0f172a;
+}
